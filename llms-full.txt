@@ -109,10 +109,12 @@ All bulk `ingest*`, `smooth_many`, `scan_changepoints`, `locate_changepoint`, `m
 backfold demo                                          # 7 live verified 100k-tick demos in 0.53s
 backfold digest data.csv --value-col 1 --top-k 5       # <300-token lossless-recoverable Markdown digest
 backfold digest data.csv --json                        # Machine-readable JSON digest
-backfold drill data.csv --start 22498 --end 22507      # Recover exact raw ticks for any hotspot window
+backfold drill data.csv --start 22498 --end 22507      # Read timestamped values in a hotspot window
 backfold bench [--json]                                # Live Rust O(log T) vs. -O3 seq Rust benchmark
 backfold mcp                                           # Zero-dependency stdio MCP 2024-11-05 JSON-RPC server
 ```
+
+The 0.3.0 release binaries and desktop MCP bundle print drill values to six decimal places. For example, `1.12345678901234` prints as `1.123457`, and `5e-324` prints as `0.000000`. For output that round-trips to the parsed binary64 value, build the CLI from [the precision fix](https://github.com/pgg898200-ship-it/backfold/pull/5) or a later main revision. This applies to both `drill` and `backfold_drill_csv`.
 
 ### MCP Tools Exposed by `backfold mcp`
 1. `backfold_digest_csv(path, time_col=0, value_col=1, top_k=5, threshold=10.0)`
